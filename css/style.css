@@ -1,10 +1,207 @@
 body { margin: 0; overflow: hidden; background: #000; }
     canvas { display: block; }
-    #fullscreenBtn {
-      position: absolute; top: 10px; right: 10px; z-index: 10;
-      padding: 8px 12px; background: rgba(0,0,0,0.6); color: #fff;
-      border: 1px solid #fff; border-radius: 6px; cursor: pointer;
-    }
+
+/* ===== Top bar (Roblox-like) ===== */
+#topbar {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 52px;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  background: linear-gradient(180deg, rgba(15,17,21,0.95) 0%, rgba(15,17,21,0.85) 100%);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  box-sizing: border-box;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  pointer-events: auto;
+}
+
+.logo-area {
+  display: flex; align-items: center; gap: 10px;
+}
+.logo-mark {
+  width: 32px; height: 32px;
+  background: linear-gradient(135deg, #E63946 0%, #FF8C42 50%, #00A2FF 100%);
+  border-radius: 8px;
+  position: relative;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+.logo-mark::before,
+.logo-mark::after {
+  content: "";
+  position: absolute;
+  background: rgba(255,255,255,0.85);
+}
+.logo-mark::before {
+  left: 6px; top: 6px;
+  width: 10px; height: 10px;
+}
+.logo-mark::after {
+  right: 6px; bottom: 6px;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+}
+.logo-text {
+  color: #fff;
+  font-family: 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif;
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: -0.3px;
+}
+
+.topbar-center {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center;
+  pointer-events: none;
+  max-width: 60%;
+}
+.current-game-label {
+  color: rgba(255,255,255,0.55);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+}
+.current-game-name {
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.topbar-right {
+  display: flex; align-items: center; gap: 8px;
+}
+.topbar-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 12px;
+  background: rgba(255,255,255,0.08);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 0.15s, border-color 0.15s;
+}
+.topbar-btn:hover {
+  background: rgba(0,162,255,0.25);
+  border-color: rgba(0,162,255,0.6);
+}
+.topbar-btn .icon { font-size: 16px; line-height: 1; }
+.topbar-btn .label { display: inline-block; }
+
+/* ===== Game menu overlay ===== */
+.menu-overlay {
+  position: fixed; inset: 0;
+  z-index: 1000;
+  display: flex; align-items: center; justify-content: center;
+}
+.menu-backdrop {
+  position: absolute; inset: 0;
+  background: rgba(0,0,0,0.75);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+.menu-content {
+  position: relative;
+  width: min(960px, 92vw);
+  max-height: 86vh;
+  background: linear-gradient(180deg, #1a1d23 0%, #14161a 100%);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px;
+  padding: 28px 28px 32px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+.close-btn {
+  position: absolute;
+  top: 12px; right: 16px;
+  width: 36px; height: 36px;
+  background: rgba(255,255,255,0.05);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+.close-btn:hover { background: rgba(255,255,255,0.12); }
+.menu-header h2 {
+  margin: 0 0 4px;
+  color: #fff;
+  font-family: 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+}
+.menu-subtitle {
+  margin: 0 0 22px;
+  color: rgba(255,255,255,0.55);
+  font-size: 13px;
+}
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+.game-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  padding: 14px;
+  color: #fff;
+  display: flex; flex-direction: column;
+  transition: transform 0.15s, border-color 0.15s, background 0.15s;
+  cursor: default;
+}
+.game-card:hover {
+  background: rgba(0,162,255,0.08);
+  border-color: rgba(0,162,255,0.45);
+  transform: translateY(-2px);
+}
+.game-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 44px;
+  margin-bottom: 12px;
+}
+.game-info { flex: 1; }
+.game-info h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 700;
+}
+.game-info p {
+  margin: 0 0 12px;
+  font-size: 12px;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.4;
+}
+.play-btn {
+  width: 100%;
+  padding: 9px 12px;
+  background: #00A2FF;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.play-btn:hover { background: #0084d4; }
+
+/* ===== Original UI bits ===== */
 #ui {
   position: absolute; left: 0; right: 0; bottom: 0; top: 0;
   z-index: 9; pointer-events: none;
@@ -28,7 +225,6 @@ body { margin: 0; overflow: hidden; background: #000; }
   padding: 35px 15px; background: rgba(0,0,0,0.6); color: #fff;
   border: 1px solid #fff; border-radius: 8px; font-size: 16px; cursor: pointer;
 }
-/* Повноекранний canvas/контейнер повинен займати весь екран */
 html.fullscreen, :fullscreen {
   height: 100%;
   width: 100%;
@@ -38,7 +234,6 @@ html.fullscreen, :fullscreen {
   height: 100vh;
 }
 
-/* Ландшафтні стилі */
 @media (orientation: landscape) {
   .joystick {
     left: 30px;
@@ -54,6 +249,7 @@ html.fullscreen, :fullscreen {
     bottom: 40px;
     padding: 14px 20px;
   }
+  .topbar-btn .label { display: inline-block; }
 }
 
 .rotate-overlay {
@@ -75,7 +271,6 @@ html.fullscreen, :fullscreen {
 .rotate-text { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
 .rotate-sub { font-size: 13px; opacity: 0.9; }
 
-/* Портретні уточнення (якщо потрібно) */
 @media (orientation: portrait) {
   .joystick {
     left: 16px;
@@ -86,3 +281,150 @@ html.fullscreen, :fullscreen {
   .joy-base { width: 140px; height: 140px; }
   .joy-stick { left: 46px; top: 46px; }
 }
+
+/* Hide topbar text labels on very narrow screens */
+@media (max-width: 480px) {
+  .topbar-btn .label { display: none; }
+  .topbar-center { display: none; }
+}
+
+/* ===== Player count chip ===== */
+.player-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 8px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+}
+.player-count .dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: #2ecc71;
+  box-shadow: 0 0 6px #2ecc71;
+}
+.player-count.offline .dot {
+  background: #e74c3c;
+  box-shadow: 0 0 6px #e74c3c;
+}
+
+/* ===== Chat panel ===== */
+.chat-panel {
+  position: absolute;
+  right: 16px;
+  left: auto;
+  top: 64px;
+  bottom: auto;
+  width: min(320px, calc(100vw - 32px));
+  z-index: 50;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-family: 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif;
+}
+.chat-log {
+  display: none;  /* hidden until first message, then becomes visible */
+  max-height: 220px;
+  overflow-y: auto;
+  background: rgba(0,0,0,0.55);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 10px;
+  padding: 8px 10px;
+  color: #fff;
+  font-size: 13px;
+  line-height: 1.4;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+.chat-log.visible { display: block; }
+.chat-log .chat-msg { margin: 2px 0; word-wrap: break-word; }
+.chat-log .chat-msg .who { font-weight: 700; color: #66d0ff; }
+.chat-log .chat-msg.system .who { color: #ffd166; }
+.chat-form {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(0,0,0,0.6);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 10px;
+  padding: 4px 4px 4px 6px;
+}
+.chat-toggle {
+  width: 32px; height: 32px;
+  background: rgba(255,255,255,0.05);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+}
+.chat-toggle:hover { background: rgba(255,255,255,0.12); }
+.chat-input {
+  flex: 1;
+  background: transparent;
+  color: #fff;
+  border: 0;
+  outline: 0;
+  font-size: 14px;
+  padding: 6px 4px;
+  font-family: inherit;
+}
+.chat-input::placeholder { color: rgba(255,255,255,0.45); }
+.chat-send {
+  width: 36px; height: 32px;
+  background: #00A2FF;
+  color: #fff;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+.chat-send:hover { background: #0084d4; }
+
+/* ===== Name modal ===== */
+.name-modal-content {
+  max-width: 380px;
+  padding: 22px;
+  text-align: center;
+}
+.name-input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+  background: rgba(255,255,255,0.06);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 8px;
+  font-size: 15px;
+  outline: 0;
+  font-family: inherit;
+}
+.name-input:focus { border-color: #00A2FF; }
+.name-hint {
+  margin: 12px 0 0;
+  color: rgba(255,255,255,0.5);
+  font-size: 12px;
+  min-height: 1em;
+}
+.name-hint.error { color: #ff7676; }
+.name-hint.ok { color: #66e0a3; }
+
+/* ===== Home / local profile ===== */
+.home-menu { z-index: 120; }
+.home-menu-content { max-width: 410px; padding: 34px; text-align: center; }
+.home-brand { display: flex; justify-content: center; align-items: center; gap: 12px; margin-bottom: 28px; color: #fff; font-size: 31px; font-weight: 800; letter-spacing: -1px; }
+.home-mark { width: 34px; height: 34px; display: inline-block; background: #e2231a; border-radius: 7px; transform: rotate(18deg); box-shadow: inset 0 0 0 8px #fff; }
+.home-play-btn, .home-secondary-btn { display: block; width: 100%; box-sizing: border-box; border-radius: 9px; cursor: pointer; font: 700 16px 'Trebuchet MS', 'Segoe UI', sans-serif; }
+.home-play-btn { margin: 20px 0 10px; padding: 14px 18px; background: #00a2ff; color: #fff; border: 0; box-shadow: 0 4px 0 #0079bd; }
+.home-play-btn:hover { background: #23b0ff; }
+.home-secondary-btn { padding: 12px 18px; background: rgba(255,255,255,.08); color: #fff; border: 1px solid rgba(255,255,255,.16); }
+.home-secondary-btn:hover { background: rgba(255,255,255,.15); }
+.home-note { margin: 20px 0 0; color: rgba(255,255,255,.55); font-size: 12px; line-height: 1.45; }
+.field-label { display: block; margin: 0 0 7px; color: rgba(255,255,255,.8); text-align: left; font-size: 13px; font-weight: 700; }

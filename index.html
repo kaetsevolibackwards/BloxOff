@@ -4,31 +4,140 @@
   <meta charset="UTF-8">
   <title>BloxOff</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e2231a'/%3E%3Crect x='13' y='13' width='20' height='20' rx='4' fill='%23ffffff'/%3E%3Ccircle cx='45' cy='45' r='8' fill='%23ffffff'/%3E%3C/svg%3E">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body>
-  <button id="fullscreenBtn">Fullscreen</button>
-
-<div id="ui">
-  <div class="joystick">
-    <div id="joyBase" class="joy-base"></div>
-    <div id="joyStick" class="joy-stick"></div>
+  <!-- Roblox-like top bar -->
+  <div id="topbar">
+    <div class="logo-area">
+      <div class="logo-mark"></div>
+      <span class="logo-text">BloxOff</span>
+    </div>
+    <div class="topbar-center">
+      <span class="current-game-label">Playing</span>
+      <span id="currentGameName" class="current-game-name">Classic Obby</span>
+    </div>
+    <div class="topbar-right">
+      <div id="playerCount" class="player-count" title="Players in this server">
+        <span class="dot"></span><span id="playerCountNum">0</span>
+      </div>
+      <button id="menuBtn" class="topbar-btn" aria-label="Open games menu">
+        <span class="icon">☰</span><span class="label">Games</span>
+      </button>
+      <button id="fullscreenBtn" class="topbar-btn" aria-label="Toggle fullscreen">
+        <span class="icon">⛶</span>
+      </button>
+    </div>
   </div>
-  <button id="jumpBtn">Jump</button>
-</div>
-  
-<!-- rotate overlay (mobile only) -->
-<div id="rotateOverlay" class="rotate-overlay" aria-hidden="true" style="display:none;">
-  <div class="rotate-inner">
-    <div class="rotate-icon">↻</div>
-    <div class="rotate-text">Please, rotate your phone to play</div>
-    <div class="rotate-sub">The game will resume automatically</div>
-  </div>
-</div>
 
-  <script src="libs/three.min.js"></script>
-  <script src="libs/OBJLoader.js"></script>
-  <script src="js/main.js"></script>
+  <!-- Game selection menu (Roblox-style) -->
+  <div id="gameMenu" class="menu-overlay" style="display:none" aria-hidden="true">
+    <div class="menu-backdrop"></div>
+    <div class="menu-content">
+      <button id="closeMenu" class="close-btn" aria-label="Close menu">×</button>
+      <div class="menu-header">
+        <h2>Games</h2>
+        <p class="menu-subtitle">Pick a game to play</p>
+      </div>
+      <div class="game-grid">
+        <div class="game-card" data-game="obby">
+          <div class="game-thumb" style="background:linear-gradient(135deg,#FF8C42,#FFB347)">🏗️</div>
+          <div class="game-info">
+            <h3>Classic Obby</h3>
+            <p>Climb the stair-step platforms to the top.</p>
+          </div>
+          <button class="play-btn">Play</button>
+        </div>
+        <div class="game-card" data-game="tower">
+          <div class="game-thumb" style="background:linear-gradient(135deg,#00A2FF,#4DC3FF)">🗼</div>
+          <div class="game-info">
+            <h3>Spiral Tower</h3>
+            <p>Wind your way up a tall spiral tower.</p>
+          </div>
+          <button class="play-btn">Play</button>
+        </div>
+        <div class="game-card" data-game="lava">
+          <div class="game-thumb" style="background:linear-gradient(135deg,#E63946,#FF6B6B)">🌋</div>
+          <div class="game-info">
+            <h3>Lava Crossing</h3>
+            <p>Leap across the lava — don't fall in!</p>
+          </div>
+          <button class="play-btn">Play</button>
+        </div>
+        <div class="game-card" data-game="islands">
+          <div class="game-thumb" style="background:linear-gradient(135deg,#6BCB77,#A8E6CF)">🏝️</div>
+          <div class="game-info">
+            <h3>Floating Islands</h3>
+            <p>Explore a sky full of floating islands.</p>
+          </div>
+          <button class="play-btn">Play</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="ui">
+    <div class="joystick">
+      <div id="joyBase" class="joy-base"></div>
+      <div id="joyStick" class="joy-stick"></div>
+    </div>
+    <button id="jumpBtn">Jump</button>
+  </div>
+
+  <!-- Chat panel -->
+  <div id="chatPanel" class="chat-panel">
+    <div id="chatLog" class="chat-log" aria-live="polite"></div>
+    <form id="chatForm" class="chat-form" autocomplete="off">
+      <button type="button" id="chatToggle" class="chat-toggle" aria-label="Toggle chat">💬</button>
+      <input id="chatInput" class="chat-input" type="text" maxlength="120" placeholder="Press Enter to chat..." />
+      <button type="submit" class="chat-send" aria-label="Send">➤</button>
+    </form>
+  </div>
+
+  <!-- Main menu -->
+  <div id="homeMenu" class="menu-overlay home-menu" style="display:flex" aria-hidden="false">
+    <div class="menu-backdrop"></div>
+    <div class="menu-content home-menu-content">
+      <div class="home-brand"><span class="home-mark"></span><span>BloxOff</span></div>
+      <div class="menu-header">
+        <h2>Welcome back</h2>
+        <p class="menu-subtitle">Choose an experience and start playing with your noob avatar.</p>
+      </div>
+      <button id="playNowBtn" class="home-play-btn">Play</button>
+      <button id="browseGamesBtn" class="home-secondary-btn">Browse experiences</button>
+      <p class="home-note">Your Roblox noob model loads from the `roblox-noob` folder and is used as the default avatar.</p>
+    </div>
+  </div>
+
+  <!-- Local profile / sign-up menu -->
+  <div id="nameModal" class="menu-overlay" style="display:none" aria-hidden="true">
+    <div class="menu-backdrop"></div>
+    <div class="menu-content name-modal-content">
+      <button id="closeSignup" class="close-btn" aria-label="Close">x</button>
+      <div class="menu-header">
+        <h2>Create your profile</h2>
+        <p class="menu-subtitle">Your name is saved only in this browser.</p>
+      </div>
+      <label class="field-label" for="nameInput">Display name</label>
+      <input id="nameInput" class="name-input" type="text" maxlength="20" placeholder="Enter a display name" />
+      <button id="nameSubmit" class="play-btn">Create profile and play</button>
+      <p id="nameHint" class="name-hint"></p>
+    </div>
+  </div>
+
+  <!-- rotate overlay (mobile only) -->
+  <div id="rotateOverlay" class="rotate-overlay" aria-hidden="true" style="display:none;">
+    <div class="rotate-inner">
+      <div class="rotate-icon">↻</div>
+      <div class="rotate-text">Please, rotate your phone to play</div>
+      <div class="rotate-sub">The game will resume automatically</div>
+    </div>
+  </div>
+
+  <script src="libs/three.min.js?v=20260815-2"></script>
+  <script src="js/multiplayer.js?v=20260815-2"></script>
+  <script src="js/main.js?v=20260815-2"></script>
 
 <script>
   function isMobile() {
