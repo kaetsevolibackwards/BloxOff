@@ -6,7 +6,7 @@ The game works offline and supports both keyboard controls and mobile touch cont
 ## How to Run
 1. Clone the repository or download the ZIP archive.
 2. Open `index.html` in your browser.
-3. For best stability, run the game through a local server (for example: `npx http-server`).
+3. For best stability, run the game through a local server (for example: `node server.js`).
 
 ## Controls
 - **PC**: WASD or Arrow keys to move, Space to jump.
@@ -16,6 +16,7 @@ The game works offline and supports both keyboard controls and mobile touch cont
 - Fullscreen support.
 - Platform collisions.
 - Mobile controls are automatically hidden on PC and iPad.
+- Runs on `http://localhost:8000` when started with `node server.js`.
 
 ## License
 This project is licensed under the MIT License (see the [LICENSE](LICENSE) file).
